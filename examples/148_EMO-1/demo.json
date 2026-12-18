@@ -1,0 +1,19 @@
+{
+  "case": "148_EMO-1",
+  "identity": "provided",
+  "mask": "provided",
+  "points": 30249,
+  "prompt_tokens": 1000,
+  "motion_frames": 973,
+  "gaussians": 33227,
+  "dental_refinement": "manual_fit",
+  "sha256": {
+    "portrait.png": "6197fa9aaf78870c9302f306978305f277734411815787c5c75855f9ba01f145",
+    "mask.png": "8a560414417b9221952a11a6146940a713720e35be3e21924971ae3a11074beb",
+    "preview.png": "86383e3d944e3b8eea66931e109ffb93e284cbee16ad839d5c368a21169e580e",
+    "point_cloud.ply": "bfda496b76b947d506cb4f82c3710c5529c7152fbbb12f5a1c39c6a63cfdbf73",
+    "gaussian_avatar.ply": "801b4c311b1ae8ab7f4f110c3e8b1bd79d0a745ffd454939f6f56555729d731f",
+    "rotation.mp4": "f1dff4ea5164264ec4826b2459085e22d5569627efbe5481f94ea8f57722ef26",
+    "animation.mp4": "479ca16099de6c5a8e4ace48764dad08641c7ec0a08b8a5fd8cf4f275112eb3c"
+  }
+}

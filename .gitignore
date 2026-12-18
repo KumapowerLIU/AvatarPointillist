@@ -1,0 +1,120 @@
+*~
+*.swp
+*.png
+*.pyc
+*.pyo
+*.so
+
+.mypy_cache/
+*.egg-info/
+
+build/
+dist/
+
+# for autocomplete
+compile_commands.json
+
+# Pytest verbose output
+test-results/
+
+# Coverage reports
+.coverage
+.coverage.*
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.vscode/*
+xformers/benchmarks/LRA/datasets
+xformers/benchmarks/LRA/logs
+
+my_runs.md
+
+# Triton cache
+.cache
+
+# JetBrains PyCharm IDE
+.idea/
+
+# Pyre cache
+.pyre/
+
+# Watchman config files
+.watchmanconfig
+
+# examples demo files
+examples/input.txt
+examples/lightning_logs
+examples/data
+
+# Hydra default output dir
+multirun
+outputs
+checkpoint
+checkpoint/*
+**/test_outputs_ar*/
+**/*.ply
+checkpoint_random/*
+**/test_ply/
+**/test_ply
+checkpoint_20000size
+checkpoint_40000size
+checkpoint_80000size
+checkpoint_20000size/*
+checkpoint_40000size/*
+checkpoint_80000size/*
+./avatarpointillist/exps
+./avatarpointillist/exps/*
+avatarpointillist/exps
+avatarpointillist/exps/*
+checkpoint_gpt/*
+checkpoint_gpt_msak_norm/*
+checkpoint_gpt
+checkpoint_gpt_msak_norm
+avatarpointillist/dumps/
+avatarpointillist/dumps/*
+test_ply2/
+test_ply2/*
+scripts/cpu_raster_blend_*.dylib
+scripts/cpu_raster_blend_*.so
+/data/
+/pretrain_model/
+/toy_data/
+__pycache__/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.dylib
+/exps/
+/runs/
+.DS_Store
+
+*.onnx
+
+# Preview geometry and images for the four examples.
+!/examples/076_FREE/portrait.png
+!/examples/076_FREE/mask.png
+!/examples/076_FREE/preview.png
+!/examples/076_FREE/point_cloud.ply
+!/examples/076_FREE/gaussian_avatar.ply
+!/examples/097_EMO-3/portrait.png
+!/examples/097_EMO-3/mask.png
+!/examples/097_EMO-3/preview.png
+!/examples/097_EMO-3/point_cloud.ply
+!/examples/097_EMO-3/gaussian_avatar.ply
+!/examples/148_EMO-1/portrait.png
+!/examples/148_EMO-1/mask.png
+!/examples/148_EMO-1/preview.png
+!/examples/148_EMO-1/point_cloud.ply
+!/examples/148_EMO-1/gaussian_avatar.ply
+!/examples/Studio_04/portrait.png
+!/examples/Studio_04/mask.png
+!/examples/Studio_04/preview.png
+!/examples/Studio_04/point_cloud.ply
+!/examples/Studio_04/gaussian_avatar.ply

@@ -1,0 +1,18 @@
+{
+  "identity": "reused",
+  "case": "Studio_04",
+  "points": 30249,
+  "prompt_tokens": 1000,
+  "gaussians": 33373,
+  "motion_frames": 973,
+  "dental_refinement": "manual_fit",
+  "sha256": {
+    "portrait.png": "a8536a3bac0a03dfaac17a4a3c867e6ea0f6790b68cfb6b2a4e7154c813229f6",
+    "mask.png": "adb0d1a95cd6661b79f48a8f83fb1a7997f207bbb336b502545e87868ec2a8c3",
+    "preview.png": "77c669df81bcf45a8b64b097e2924f2e073b58eabddfdb8ca36dd08047cb87ab",
+    "point_cloud.ply": "7ad8ada4abacdb2e8f123f9a78bcb13978c8edeaa4f5192708080b7ad0b1eb6c",
+    "gaussian_avatar.ply": "5b6ac3f56d12a158f185d4bc52a402b93191dd8ce3a1d91650fb5c1037debef3",
+    "rotation.mp4": "a9606a76d4bce4da8424f8056f1372261e5c21df1b09ddd97840af68989b726f",
+    "animation.mp4": "5d0287919d6c504c8ce05f4a40c3dbe7e2b833a86369f6597eab128f0234ff54"
+  }
+}

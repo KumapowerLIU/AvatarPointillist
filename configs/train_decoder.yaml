@@ -1,0 +1,61 @@
+# Paths are relative to the checkout root. See docs/train_decoder.md.
+base_config: avatarpointillist/configs/base_config.yaml
+experiment:
+  type: lam
+  seed: 42
+model:
+  human_model_path: toy_data/flame
+  encoder_pretrained: true        # only when starting from scratch
+  use_binding_as_condion: true    # spelling is part of the model constructor
+  use_ar_embedding_as_condition: true
+  flame_subdivide_num: 1
+  gs_xyz_offset_max_step: 0.2
+
+data:
+  root_dirs: data/tracked
+  gs_dirs: data/manifests/decoder_gs.json
+  train_ids: data/manifests/decoder_train.json
+  val_ids: data/manifests/decoder_val.json
+  dataset:
+    sample_side_views: 16         # plus the first view as source
+    source_image_res: 512         # rounded to a multiple of 14 by the loader
+    render_image_res: 512
+    enlarge_ratio: [0.8, 1.2]
+  loader:
+    num_workers: 0
+    pin_memory: true
+
+train:
+  batch_size: 1
+  accum_steps: 4
+  epochs: 500
+  max_steps: null                 # optional early stop, preserves the LR schedule
+  mixed_precision: bf16
+  init_model: null                # path to a complete model.safetensors
+  resume: null                    # path to a step directory, including optimizer
+  parsing_model_dir: null
+  loss:
+    pixel_loss_fn: mse            # original PixelLoss() used MSE
+    pixel_weight: 1.0             # full composited RGB
+    legacy_double_pixel: false
+    perceptual_weight: 1.0
+    ssim_weight: 0.5
+    offset_reg_weight: 0.1
+    offset_sigma: 0.0
+    parsing_weight: 0.0
+  optim:
+    lr: 0.0004
+    weight_decay: 0.05
+    beta1: 0.9
+    beta2: 0.95
+    clip_grad_norm: 1.0
+  scheduler:
+    warmup_steps: 3000
+
+val:
+  batch_size: 1
+  every_steps: 500
+  max_batches: 10
+saver:
+  output_dir: outputs/decoder-train
+  every_steps: 500

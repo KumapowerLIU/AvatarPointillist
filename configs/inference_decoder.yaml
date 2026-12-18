@@ -1,0 +1,34 @@
+# Original testing-2 model architecture/scalars, with paths supplied by inference.py.
+base_config: avatarpointillist/configs/base_config.yaml
+experiment:
+  child: single
+model:
+  human_model_path: toy_data/flame
+  flame_subdivide_num: 1
+  gs_xyz_offset_max_step: 0.2
+  use_binding_as_condion: true
+  use_ar_embedding_as_condition: true
+  encoder_pretrained: false
+model_name: pretrain_model/gaussian_decoder
+source_need_mask: true
+multiview: true
+motion_img_dir: null
+motion_img_need_mask: true
+cross_id: true
+rank: 0
+nodes: 0
+render_fps: 20
+motion_video_read_fps: 30
+export_video: true
+export_mesh: false
+save_ply: false
+save_img: false
+save_img_type: cat
+test_sample: false
+cycle_sample_mv_cam: false
+frames_per_loop: 128
+vis_len: null
+vis_motion: false
+vis_rgb: false
+vis_blend_res: false
+vis_ref: true

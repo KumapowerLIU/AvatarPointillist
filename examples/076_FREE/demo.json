@@ -1,0 +1,19 @@
+{
+  "case": "076_FREE",
+  "identity": "provided",
+  "mask": "provided",
+  "points": 30249,
+  "prompt_tokens": 1000,
+  "motion_frames": 973,
+  "gaussians": 33549,
+  "dental_refinement": "manual_fit",
+  "sha256": {
+    "portrait.png": "42885ff3a826029239391399e4874f3dc61598f78fd0cb070ec1a77da57d7053",
+    "mask.png": "c8acef8d4cffbf4199fea164dc2ddba82d5cb6bedcf5e15013d437338d5a1985",
+    "preview.png": "bcf509938f53f863ae23fca46d19fb761b89a3fa1fad9c867de4b83c7c430444",
+    "point_cloud.ply": "b3ede132c9f5fbfb1789173bf927342aa9ab5eac73551988311e3b6ec8770d7c",
+    "gaussian_avatar.ply": "a16c6adf2e93a82055bd32e0a8071acbe7f4e51bd911f375af922d5077893ffe",
+    "rotation.mp4": "553bac01b1a5933133ac18c1f45cadf0dbbc22d3548f645a8718ccdc941eebb0",
+    "animation.mp4": "3bcf808fe08390680ca80d714d55521d4ca62c2f84ddb01fdd25afe312b33c79"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "148_EMO-1": {
+    "img_path": "toy_data/infer_img/148_EMO-1/00004_08.png",
+    "flame_path": "toy_data/infer_img/148_EMO-1/canonical_flame_param.npz"
+  }
+}

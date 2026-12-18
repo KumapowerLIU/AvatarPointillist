@@ -1,0 +1,18 @@
+# Upstream viewer and fitting environment. See ../docs/data_preparation.md for the smaller fitting setup.
+tqdm
+numpy==1.23.5
+matplotlib
+scipy
+chumpy
+tensorboard
+fvcore
+iopath
+plyfile
+tyro
+dearpygui
+roma
+git+https://github.com/NVlabs/nvdiffrast
+#git+https://github.com/facebookresearch/pytorch3d.git
+submodules/diff-gaussian-rasterization
+# Optional for unbound point initialization only. See .gitmodules for its source.
+# submodules/simple-knn

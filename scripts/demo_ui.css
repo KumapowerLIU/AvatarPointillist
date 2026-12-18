@@ -1,0 +1,66 @@
+:root, .gradio-container {
+    --body-background-fill:#f2f5f4;
+    --body-text-color:#152e33;
+    --block-border-color:#d6e1df;
+    --block-background-fill:#fff;
+    --button-primary-background-fill:#006f67;
+    --button-primary-background-fill-hover:#00534e;
+}
+.gradio-container > .main {padding:0!important}
+.gradio-container {
+    min-width:0!important; max-width:min(1140px,100vw)!important; width:100%!important;
+    box-sizing:border-box; margin:auto!important; padding:0 clamp(6px,5vw - 10px,24px)!important;
+}
+.ap-head,.ap-foot,.ap-state,.ap-point-note {display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.ap-head {padding:28px 0 6px;}
+.ap-head h1 {font:660 32px/1.2 system-ui; letter-spacing:-1.6px; margin:0;color:#152e33}
+.ap-head p {font:400 14px/1.5 system-ui; color:#536c70; margin:4px 0 0}
+.ap-head span {font:600 12px system-ui; padding:7px 13px; border-radius:24px; background:#d9ece8; color:#036359}
+#ap-work, #ap-source, #ap-view {min-width:0!important;max-width:100%!important;box-sizing:border-box}
+#ap-work {gap:18px; align-items:stretch}
+#ap-source, #ap-view {background:#fff; padding:20px; border-radius:16px; border:1px solid #dce4e2; gap:14px}
+.ap-label {font:590 16px/1.3 system-ui; letter-spacing:-.3px; color:#1f393a; margin:0}
+#ap-portrait {border:0; border-radius:10px}
+#ap-samples {border:0!important; padding:0; box-shadow:none!important}
+#ap-samples .grid-container {grid-template-columns:repeat(var(--grid-cols, 4),minmax(0,1fr))!important;grid-auto-rows:88px!important; width:100%!important}
+#ap-samples .gallery-item, #ap-samples button {width:100%!important;min-width:0!important}
+#ap-samples button {border-radius:9px; outline:none; height:88px!important; aspect-ratio:auto!important}
+#ap-samples .gallery-item {height:88px!important}
+#ap-samples .grid-wrap {padding:2px 0!important}
+#ap-samples .gallery-container {outline:none}
+#ap-samples button:focus-visible {outline:2px solid #006f67}
+#ap-samples .selected {border:2px solid #006f67!important}
+#ap-downloads button {min-width:98px!important;padding:6px!important}
+/* Model3D includes its own link to the camera-adjusted display copy.
+   Only offer the untouched file via the Gaussian PLY button. */
+#ap-gs a[download] {display:none!important}
+#ap-tabs {border:none}
+#ap-tabs [role=tabpanel] {padding:0; border:none}
+#ap-tabs [role=tab] {font-size:14px; font-weight:520; border:0; color:#3d5257; padding:8px 13px}
+#ap-tabs [role=tab][aria-selected=true] {color:#006f67; background:#e3f2ef; border-radius:8px}
+#ap-tabs [role=tablist] {border:none; margin-bottom:12px; padding:0; gap:2px}
+#ap-cloud canvas {width:100%;height:405px; display:block;border-radius:10px;cursor:grab;touch-action:none}
+#ap-cloud canvas:active {cursor:grabbing}
+.ap-point-note {min-height:37px;color:#536c70;font-size:12px}
+.ap-point-note button {color:#006f67;font-weight:600}
+.ap-state {padding:10px 0 0; font-size:13px;color:#51696c; border-top:1px solid #e1e9e7}
+.ap-state b {color:#203a3a;font-weight:580}
+#ap-downloads {gap:8px}
+#ap-downloads button {font-size:13px; font-weight:530}
+.ap-foot {padding:0 0 16px;color:#536c70;font-size:13px;}
+@media (max-width:760px){
+    .ap-head {padding:20px 0 4px}
+    .ap-head h1 {font-size:24px}
+    .ap-head p {font-size:12px}
+    .ap-head span {font-size:11px;padding:5px 9px}
+    #ap-source, #ap-view {min-width:0!important; flex:1 1 100%!important; padding:12px;gap:10px}
+    #ap-tabs [role=tab], #ap-tabs .visually-hidden button {font-size:12px;padding:6px}
+    #ap-view .tabitem video, #ap-view .tabitem .block {max-height:360px!important}
+    #ap-work {gap:12px}
+    #ap-downloads button {font-size:12px;flex-basis:42%!important}
+    #ap-tabs .visually-hidden {overflow:hidden!important;max-width:100%!important}
+    .ap-state, .ap-foot {font-size:12px}
+    #ap-portrait img {max-height:230px!important}
+    #ap-portrait {height:230px!important}
+    #ap-cloud canvas {height:315px}
+}
