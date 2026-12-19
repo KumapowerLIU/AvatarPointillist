@@ -15,14 +15,6 @@ Each folder contains the input, mask, frontal preview, two videos, ordered XYZ p
 
 Clicking a preset loads the saved result. Running `demo.py --image` or clicking **Generate avatar** fits a new identity with Pixel3DMM and may produce different geometry. The [tracked example](../README.md#more-inference-options) shows how to supply a known identity.
 
-## Dental refinement
-
-For these four presets, we fitted a pair of parametric dental arches to each head after decoding. We adjusted their placement, width and shading by hand. The upper teeth move with the head and the lower teeth follow the jaw. The teeth approximate a plausible smile and may differ from the subject’s actual teeth.
-
-The motion clip, turntable, still and Gaussian PLY use the same refined avatar. The original point cloud retains its 30,249 AR points in generation order. In `demo.json`, `points` counts the AR points and `gaussians` counts the final splats, including the added teeth. All four presets record `dental_refinement` as `manual_fit`.
-
-New uploads use [automatic teeth refinement](../docs/demo.md#teeth-refinement) by default. Regenerating a preset estimates a fresh fit and may differ from the saved result. Use `--no-teeth` or uncheck **Refine teeth** to disable the automatic fit.
-
 ## Rebuild the README animation
 
 Install Pillow, NumPy and imageio-ffmpeg in the [inference environment](../docs/setup.md). From the repository root, run the following command.

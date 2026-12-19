@@ -11,8 +11,6 @@ python app.py --preview-only
 
 Visit [127.0.0.1:7860](http://127.0.0.1:7860). A portrait selection loads a saved result. Drag the point cloud to rotate, scroll to zoom and double-click to reset. The 3DGS tab requires WebGL 2. It displays a copy with a viewer-specific coordinate system and scale. Downloads preserve the original values. See [example provenance](../examples/README.md) for the source filenames and the matching FLAME identities.
 
-The **Preset · Fitted teeth** label identifies the four saved heads with [manually fitted teeth](../examples/README.md#dental-refinement). Their motion, turntable, still and Gaussian downloads include the fitted teeth. New avatars use [automatic refinement](#teeth-refinement).
-
 The server listens on loopback and disables public sharing. Use `--port 7861` to select another port. Use `--examples path/to/parent` to browse your own trusted demo folders, one subdirectory per avatar. The viewer copies finished media into a temporary cache. Logs, checkpoints, source metadata and intermediate tensors stay outside that cache.
 
 ## Generate a new head
@@ -37,6 +35,8 @@ python app.py
 Upload a photo and click **Generate avatar**. Jobs run one at a time under `outputs/gradio/job-*/avatar/`. The app switches to preview mode if it cannot see exactly one GPU. Opening an example only loads its media. Selecting **Generate avatar** starts a new run, including when the input came from the gallery. The GUI accepts `--fast`, `--frames` and `--output-root`.
 
 ## Teeth refinement
+
+The four saved presets use manually fitted dental arches. Their motion clips, turntables, previews and Gaussian PLY files share the same fit, recorded as `manual_fit` in `demo.json`.
 
 Both `demo.py --image` and `demo.py --from-run` enable teeth refinement by default. The fit uses the FLAME shape and Gaussians bound to the teeth to position two procedural dental arches. This requires no retraining. The arches approximate a smile and cannot recover the person's actual teeth.
 

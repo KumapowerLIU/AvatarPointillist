@@ -32,7 +32,7 @@
 <p align="center">
   <img src="assets/demo.gif" width="100%" alt="Four portraits shown alongside their growing point clouds, rotating Gaussian heads and animated expressions">
   <br>
-  <em>From top to bottom, 076_FREE, 097_EMO-3, 148_EMO-1 and Studio_04. Points appear in generation order, sped up for display. All four presets use the same camera path and FLAME motion. Their Gaussian heads include <a href="examples/README.md#dental-refinement">manually fitted teeth</a>.</em>
+  <em>From top to bottom, 076_FREE, 097_EMO-3, 148_EMO-1 and Studio_04. Points appear in generation order, sped up for display. All four presets use the same camera path and FLAME motion.</em>
 </p>
 
 <p align="center">
@@ -70,8 +70,6 @@ python demo.py --image examples/076_FREE/portrait.png --output outputs/ada
 
 This command fits a new identity from the image. The gallery uses each preset’s saved FLAME identity. To try your own JPEG or PNG, replace the image path. For opaque portraits, the demo estimates the foreground locally with [MODNet](https://huggingface.co/Xenova/modnet), downloading and verifying the weights on first use. To skip automatic matting, use a transparent PNG or pass `--mask data/masks/ada.png` with a matching grayscale mask. Choose a new output directory for each run. See [demo options and offline setup](docs/demo.md).
 
-**[Training-free teeth refinement](docs/demo.md#teeth-refinement)** is on by default for new heads. It fits approximate teeth after decoding and skips the fit when there is too little evidence. Pass `--no-teeth` or uncheck **Refine teeth** in Gradio to keep the original mouth.
-
 | In `outputs/ada/` | What to look for |
 | --- | --- |
 | `animation.mp4` · `rotation.mp4` | Watch facial motion and inspect the head from different angles. |
@@ -98,7 +96,7 @@ Open [the local Gradio app](http://127.0.0.1:7860), upload a portrait and select
 | --- | --- |
 | Use an existing FLAME fit or run AR and decoding separately | [Staged inference](docs/inference.md#run-in-stages) |
 | Drive a generated head with another expression sequence | [FLAME replay](docs/inference.md#replay) |
-| Accelerate generation on the tested H100 stack | [Fast AR and height rollback](docs/ar_speed.md) |
+| Speed up generation on an H100 | [Fast inference](docs/ar_speed.md#run-the-fast-path) |
 | Check outputs against a reference run | [Numerical and visual checks](docs/verification.md) |
 
 <details>
