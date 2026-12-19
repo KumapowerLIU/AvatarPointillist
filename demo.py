@@ -21,7 +21,7 @@ FILES = ('portrait.png', 'mask.png', 'preview.png', 'flame_mesh.obj', 'point_clo
 
 def report(progress, fraction, text):
     print(f'[{fraction:.0%}] {text}', flush=True)
-    if progress:
+    if progress is not None:
         progress(fraction, text)
 
 
@@ -71,7 +71,7 @@ def generate(image, run, case, fast, progress, *, refine_teeth=True):
             match = re.search(r'\[AR\] tokens=(\d+)/(\d+)', line)
             if match:
                 done, total = map(int, match.groups())
-                report(progress, .12 + .62 * done / total, f'AR · {done:,} / {total:,} tokens')
+                report(progress, .12 + .62 * done / total, f'Generating geometry · {done:,} / {total:,} tokens')
             elif 'Loss ' in line:
                 step = re.search(r'\b(\d+)/800\b', line)
                 if step and int(step[1]) >= fit_step + 80:
@@ -116,12 +116,9 @@ def finish(run, case, output, frames, controls, progress, metadata, *, refine_te
         if key in exported:
             receipt[key] = exported[key]
     package(output, receipt)
-    status = receipt.get('dental_refinement')
-    note = {'auto': 'Teeth refined', 'skipped': 'Teeth refinement skipped',
-            'off': 'Teeth refinement off'}.get(status)
-    if status == 'skipped' and receipt.get('dental_reason'):
-        note += f" ({receipt['dental_reason']})"
-    report(progress, 1., f'Avatar ready · {note}' if note else 'Avatar ready')
+    report(progress, 1., 'Avatar ready')
+    if progress is None and receipt.get('dental_reason'):
+        print(receipt['dental_reason'], flush=True)
     return output
 
 

@@ -23,7 +23,9 @@ Run the comparison after generating the two example runs. For the optional SM90 
 
 ### Check teeth refinement
 
-To isolate the effect of [automatic refinement](demo.md#teeth-refinement), export the same completed run twice with identical motion controls. The commands below reuse the AR points and canonical decoder output on CPU.
+The automatic fit estimates two dental arches from the FLAME shape and the Gaussians bound to the teeth. The result approximates a smile and may differ from the subject’s actual teeth.
+
+To isolate the effect of automatic refinement, export the same completed run twice with identical motion controls. The commands below reuse the AR points and canonical decoder output on CPU.
 
 ```bash
 python demo.py --from-run outputs/demo --case 076_FREE --output outputs/teeth-auto
@@ -73,4 +75,4 @@ On Studio_01 the shirt breaks up below the neck, particularly at oblique angles.
 
 The README and Gradio show `076_FREE`, `097_EMO-3`, `148_EMO-1` and `Studio_04` in that order. The first three presets use their supplied FLAME identities. Studio_04 uses an identity fitted from 64 landmarks. These examples do not measure automatic matting or fitting accuracy.
 
-We retained the input portraits, masks, 30,249 ordered AR points and original FLAME motion controls. The four heads include [manually fitted teeth](demo.md#teeth-refinement) added after decoding. We checked the Gaussian PLY attributes against the refined heads and verified each 973-frame motion clip against its approved render by SHA256. We decoded all 180 orbit frames and 973 motion frames per head. The six-second README loop uses motion frames 793–972. Teeth can look uniform and clothing below the neck can fragment.
+We retained the input portraits, masks, 30,249 ordered AR points and original FLAME motion controls. The four saved presets use manually fitted dental arches. Their motion clips, turntables, previews and Gaussian PLY files share the same fit, recorded as `manual_fit` in `demo.json`. We checked the Gaussian PLY attributes against the refined heads and verified each 973-frame motion clip against its approved render by SHA256. We decoded all 180 orbit frames and 973 motion frames per head. The six-second README loop uses motion frames 793–972. Teeth can look uniform and clothing below the neck can fragment.

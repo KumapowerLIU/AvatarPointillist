@@ -31,6 +31,7 @@
 #ap-samples button:focus-visible {outline:2px solid #006f67}
 #ap-samples .selected {border:2px solid #006f67!important}
 #ap-downloads button {min-width:98px!important;padding:6px!important}
+#ap-downloads button:disabled, #ap-downloads button.disabled {display:none!important}
 /* Model3D includes its own link to the camera-adjusted display copy.
    Only offer the untouched file via the Gaussian PLY button. */
 #ap-gs a[download] {display:none!important}

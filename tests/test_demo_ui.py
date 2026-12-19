@@ -1,8 +1,12 @@
 """CPU-only tests for the demo's public files and display coordinates."""
 import base64
+from importlib.util import find_spec
+import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -36,29 +40,45 @@ class DemoUITests(unittest.TestCase):
         with self.assertRaises(ValueError):
             app.stage(self.root / 'alias', self.cache)
 
-    def test_refined_label_comes_from_preset_metadata_only(self):
+    def test_captions_do_not_expose_processing_details(self):
         manifest = self.case / 'demo.json'
-        self.assertIn('Precomputed example', app.example_caption(self.case))
-        manifest.write_text('{"dental_refinement": "manual_fit"}')
-        self.assertIn('Fitted teeth', app.example_caption(self.case))
+        preset = app.example_caption(self.case)
+        ready = app.example_caption(self.case, job='job-42')
+        self.assertIn('Precomputed example', preset)
+        self.assertIn('Avatar ready', ready)
+        self.assertIn('job-42', ready)
+        for mode in ('manual_fit', 'auto', 'skipped', 'off'):
+            with self.subTest(mode=mode):
+                manifest.write_text('{"dental_refinement":"%s","dental_reason":"<em>"}' % mode)
+                self.assertEqual(app.example_caption(self.case), preset)
+                self.assertEqual(app.example_caption(self.case, job='job-42'), ready)
         self.assertNotIn('demo.json', app.stage(self.case, self.cache))
-        for other in ('{}', 'not json', '[]', '{"dental_refinement": "<em>"}'):
-            manifest.write_text(other)
-            self.assertIn('Precomputed example', app.example_caption(self.case))
-        manifest.unlink()
-        manifest.symlink_to(self.case / 'portrait.png')
-        self.assertIn('Precomputed example', app.example_caption(self.case))
-        self.assertNotIn('Fitted teeth', app.example_caption(None))
 
-    def test_generated_status_reports_export_result(self):
-        for mode, label in [('auto', 'Teeth refined'), ('skipped', 'Teeth refinement skipped'),
-                            ('off', 'Teeth refinement off')]:
-            (self.case/'demo.json').write_text('{"dental_refinement":"%s","dental_reason":"<em>"}' % mode)
-            caption = app.example_caption(self.case, job='job-42')
-            self.assertIn(label, caption)
-            self.assertIn('job-42', caption)
-            self.assertNotIn('Preset', caption)
-            self.assertNotIn('<em>', caption)
+    def test_caption_escapes_case_and_job_names(self):
+        self.assertIn('&lt;sample&gt;', app.example_caption(self.root/'<sample>'))
+        self.assertIn('&lt;job&gt;', app.example_caption(self.case, job='<job>'))
+        self.assertIn('Ready to generate', app.example_caption(None))
+
+    @unittest.skipUnless(find_spec('gradio'), 'requires the optional Gradio environment')
+    def test_generation_takes_only_portrait_and_mask(self):
+        options = SimpleNamespace(preview_only=False, examples=self.root/'empty', fast=True,
+                                  frames=0, output_root=self.root/'jobs')
+        with patch.dict(os.environ, GRADIO_ANALYTICS_ENABLED='False'), \
+                patch.object(app, 'can_generate', return_value=True):
+            web = app.build_app(options, self.cache)
+        endpoint = web.get_api_info()['named_endpoints']['/generate']
+        self.assertEqual([p['parameter_name'] for p in endpoint['parameters']], ['image', 'mask'])
+        self.assertNotIn('checkbox', [c['type'] for c in web.config['components']])
+        generate = next(f.fn for f in web.fns.values() if f.api_name == 'generate')
+        media = {key: self.case/key for key in app.DOWNLOADS}
+        media['point_cloud.ply'].write_bytes(ply('x y z', [1, 2, 3]))
+        with patch('demo.run_demo', autospec=True) as run, patch.object(app, 'stage', return_value=media):
+            results = generate(self.case/'portrait.png', None)
+        self.assertNotIn('refine_teeth', run.call_args.kwargs)
+        self.assertTrue(run.call_args.kwargs['fast'])
+        downloads = results[-len(app.DOWNLOADS):]
+        self.assertEqual([d['value'] for d in downloads], list(media.values()))
+        self.assertTrue(all(d['interactive'] for d in downloads))
 
     def test_only_copy_named_finished_outputs(self):
         log = self.case / 'job.log'

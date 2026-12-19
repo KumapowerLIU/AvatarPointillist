@@ -139,6 +139,8 @@ class DemoTests(unittest.TestCase):
 
     def test_command_progress_and_failure_details(self):
         progress = MagicMock()
+        # Gradio progress objects can be falsey until iteration starts.
+        progress.__bool__.return_value = False
         with patch('subprocess.Popen') as proc:
             child = proc.return_value.__enter__.return_value
             child.stdout = iter(['Loss 200: 400/800', '[AR] tokens=30000/120000',
@@ -155,6 +157,33 @@ class DemoTests(unittest.TestCase):
             steps = [c.args[0] for c in progress.call_args_list]
             self.assertEqual(steps, sorted(steps))
             self.assertIn(.75, steps)
+            self.assertTrue(any('Generating geometry' in c.args[1] for c in progress.call_args_list))
+
+    def test_generation_progress_ends_with_a_neutral_message(self):
+        run = self.output / 'run'
+        ar = run / 'ar' / 'portrait'
+        ar.mkdir(parents=True)
+        (ar / 'generation.json').write_text('{"num_points": 42, "prompt_tokens": 1000}')
+        for name in demo.FILES[:2]:
+            (self.output / name).write_bytes(self.image.read_bytes())
+
+        def export(run, case, stage, **kwargs):
+            for name in demo.FILES[2:]:
+                (stage / name).write_bytes(name.encode())
+            return metadata
+
+        for mode in ('auto', 'skipped'):
+            metadata = {'dental_refinement': mode}
+            if mode == 'skipped':
+                metadata['dental_reason'] = 'Uncertain mouth fit'
+            progress = MagicMock()
+            with self.subTest(mode=mode), patch('scripts.demo_export.export_demo', side_effect=export) as render:
+                demo.finish(run, 'portrait', self.output, 0, None, progress, {})
+                self.assertTrue(render.call_args.kwargs['refine_teeth'])
+                self.assertEqual(progress.call_args.args, (1., 'Avatar ready'))
+                for call in progress.call_args_list:
+                    self.assertNotRegex(call.args[1].lower(), 'dental|teeth|rollback|mouth fit')
+                self.assertEqual(json.loads((self.output/'demo.json').read_text())['dental_refinement'], mode)
 
     def test_no_teeth_forwarded_to_inference(self):
         with patch('subprocess.Popen') as proc:

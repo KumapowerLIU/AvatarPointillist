@@ -23,7 +23,7 @@ python scripts/check_assets.py
 python demo.py --image examples/076_FREE/portrait.png --output outputs/first
 ```
 
-The command above treats the first preset as a new image. To view the original result with its supplied identity, select the preset in the gallery. For your own image, run `python demo.py --image photo.jpg`. The default destination is `outputs/photo/` and the internal case name is `portrait`. Use `--output` to choose a new folder and `--case` to change the internal name. Existing outputs are protected. Use `--fast` only on the [tested H100 stack](setup.md#h100-fast-path). Both modes keep the fixed 1,000-token prompt and automatic height rollback.
+The command above treats the first preset as a new image. To view the original result with its supplied identity, select the preset in the gallery. For your own image, run `python demo.py --image photo.jpg`. The default destination is `outputs/photo/` and the internal case name is `portrait`. Use `--output` to choose a new folder and `--case` to change the internal name. Existing outputs are protected. Use `--fast` only on the [tested H100 stack](setup.md#h100-fast-path).
 
 To submit the same job from your browser, install the GUI dependencies **in the inference environment** and start the app.
 
@@ -34,15 +34,7 @@ python app.py
 
 Upload a photo and click **Generate avatar**. Jobs run one at a time under `outputs/gradio/job-*/avatar/`. The app switches to preview mode if it cannot see exactly one GPU. Opening an example only loads its media. Selecting **Generate avatar** starts a new run, including when the input came from the gallery. The GUI accepts `--fast`, `--frames` and `--output-root`.
 
-## Teeth refinement
-
-The four saved presets use manually fitted dental arches. Their motion clips, turntables, previews and Gaussian PLY files share the same fit, recorded as `manual_fit` in `demo.json`.
-
-Both `demo.py --image` and `demo.py --from-run` enable teeth refinement by default. The fit uses the FLAME shape and Gaussians bound to the teeth to position two procedural dental arches. This requires no retraining. The arches approximate a smile and cannot recover the person's actual teeth.
-
-Pass `--no-teeth` to either command to keep the original mouth. In Gradio, uncheck **Refine teeth** before generating or launch `python app.py --no-teeth` to start with it unchecked. This setting leaves saved presets unchanged.
-
-Check `dental_refinement` in `demo.json` for the outcome. `auto` means the exported Gaussian PLY, still and videos include the fitted teeth. `skipped` means there was too little evidence for a reliable fit, with the reason in `dental_reason`. `off` means you disabled refinement. The `points` count covers the original AR points and `gaussians` counts the final splats.
+On the [tested H100 setup](setup.md#h100-fast-path), start the app with `python app.py --fast`. One new portrait took about 28 minutes on a single H100 80 GB with the weights in place. We timed the same pipeline from the command line, including the 973-frame animation, 180-frame turntable and ZIP export. Queue and network time are extra.
 
 ## Choose a foreground
 
@@ -62,7 +54,7 @@ For a disconnected machine, pre-position this file and set `AP_MODNET_PATH` to i
 
 ## Inspect, export and replay
 
-The terminal reports progress and `inference.log` captures the fitting, generation and decoding logs. Study the profile, mouth and clothing boundaries in motion before accepting a result. The model infers unseen surfaces. Fine hair, teeth and shoulders can be soft or incomplete.
+The terminal reports progress and `inference.log` captures the fitting, generation and decoding logs. Study the profile, mouth and clothing boundaries in motion before accepting a result. The model infers unseen surfaces. Fine hair and clothing edges can be soft or incomplete.
 
 | Output | Meaning |
 | --- | --- |

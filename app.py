@@ -2,7 +2,6 @@
 import argparse
 import base64
 import html
-import json
 import os
 from pathlib import Path
 import re
@@ -66,21 +65,6 @@ def example_caption(folder, *, job=None):
         return '<div class="ap-state">Ready to generate a new avatar.</div>'
     title = 'Avatar ready' if job else folder.name
     label = job or 'Precomputed example'
-    manifest = folder / 'demo.json'
-    if not manifest.is_symlink() and manifest.is_file():
-        try:
-            meta = json.loads(manifest.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            meta = {}
-        mode = meta.get('dental_refinement') if isinstance(meta, dict) else None
-        if mode == 'manual_fit' and not job:
-            label = 'Preset · Fitted teeth'
-        elif mode == 'auto':
-            label += ' · Teeth refined'
-        elif mode == 'skipped':
-            label += ' · Teeth refinement skipped'
-        elif mode == 'off':
-            label += ' · Teeth refinement off'
     return f'<div class="ap-state"><b>{html.escape(title)}</b><span>{html.escape(label)}</span></div>'
 
 
@@ -141,16 +125,18 @@ def build_app(options, cache):
     staged = [stage(folder, cache) for folder in samples]
     initial = staged[0] if staged else {}
     script = (ROOT/'scripts/demo_points.js').read_text()
-    mode = 'Preview' if preview else 'H100 · Fast AR' if options.fast else 'Single GPU'
+    mode = 'Preview' if preview else 'Single GPU'
 
     captions = [example_caption(folder) for folder in samples]
 
     def outputs(media, note):
+        # Enable downloads by file availability. Gradio can restore the initial
+        # visibility of a hidden button when the user switches to a new result.
         return [
             media.get('animation.mp4'), media.get('rotation.mp4'), cloud(media.get('point_cloud.ply')),
             media.get('mask.png'), media.get('preview.png'), note,
             media.get('viewer.ply'), gr.update(visible=bool(media.get('viewer.ply'))),
-            *(gr.update(value=media.get(k), visible=k in media) for k in DOWNLOADS),
+            *(gr.update(value=media.get(k), interactive=k in media) for k in DOWNLOADS),
         ]
 
     def load_example(evt: gr.SelectData):
@@ -159,7 +145,7 @@ def build_app(options, cache):
             raise gr.Error('Choose an example in the gallery.')
         return [staged[i]['portrait.png'], None, *outputs(staged[i], captions[i])]
 
-    def generate(image, mask, refine_teeth=True, progress=gr.Progress()):
+    def generate(image, mask, progress=gr.Progress()):
         if preview:
             raise gr.Error('Generation requires a configured GPU environment.')
         if not image:
@@ -170,8 +156,7 @@ def build_app(options, cache):
         private = Path(tempfile.mkdtemp(dir=options.output_root, prefix='job-'))
         try:
             run_demo(Path(image), private/'avatar', mask=Path(mask) if mask else None,
-                     fast=options.fast, frames=options.frames, progress=progress,
-                     refine_teeth=refine_teeth)
+                     fast=options.fast, frames=options.frames, progress=progress)
             result = stage(private/'avatar', cache)
         except Exception as exc:
             traceback.print_exc()
@@ -196,8 +181,6 @@ def build_app(options, cache):
                         mask = gr.Image(type='filepath', image_mode=None, format='png', sources=['upload'],
                                         show_label=False, height=128, buttons=[])
                         gr.Markdown('Use a grayscale PNG, or leave empty for automatic matting or PNG alpha.')
-                    teeth = gr.Checkbox(label='Refine teeth', value=getattr(options, 'refine_teeth', True),
-                                        elem_id='ap-teeth')
                     submit = gr.Button('Generate avatar', variant='primary', elem_id='ap-submit')
                 if samples:
                     gr.HTML('<h2 class="ap-label">Examples</h2>')
@@ -228,7 +211,7 @@ def build_app(options, cache):
                                          show_label=False, container=False, elem_id='ap-still')
                 status = gr.HTML(captions[0] if captions else example_caption(None), elem_id='ap-status')
                 with gr.Row(elem_id='ap-downloads'):
-                    files = [gr.DownloadButton(label, value=initial.get(key), visible=key in initial,
+                    files = [gr.DownloadButton(label, value=initial.get(key), interactive=key in initial,
                                                min_width=110, variant='primary' if key == 'avatar.zip' else 'secondary')
                              for key, label in DOWNLOADS.items()]
         results = [motion, orbit, points, alpha, still, status, gaussian, gs_tab, *files]
@@ -238,10 +221,10 @@ def build_app(options, cache):
         if not preview:
             gr.on([portrait.upload, portrait.clear], lambda: [None, *outputs({}, example_caption(None))],
                   None, [mask, *results], queue=False, api_visibility='private', show_progress='hidden')
-            submit.click(generate, [portrait, mask, teeth], results, api_name='generate',
+            submit.click(generate, [portrait, mask], results, api_name='generate',
                          concurrency_limit=1, concurrency_id='inference', show_progress_on=[status])
-        gr.HTML('<footer class="ap-foot">Local preview · Select a portrait to compare precomputed results.</footer>'
-                if preview else '<footer class="ap-foot">Processed locally · One generation at a time.</footer>')
+        gr.HTML('<footer class="ap-foot">Select a portrait to compare precomputed results.</footer>'
+                if preview else '<footer class="ap-foot">One generation at a time.</footer>')
 
     return app.queue(default_concurrency_limit=1, api_open=False)
 
@@ -250,9 +233,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--examples', type=Path, default=ROOT/'examples')
     parser.add_argument('--output-root', type=Path, default=ROOT/'outputs/gradio')
-    parser.add_argument('--fast', action='store_true', help='Use the H100 fast AR path')
-    parser.add_argument('--no-teeth', dest='refine_teeth', action='store_false',
-                        help='Start with Refine teeth unchecked for new avatars')
+    parser.add_argument('--fast', action='store_true', help='Accelerate generation on a supported H100')
     parser.add_argument('--frames', type=int, default=0, help='Limit motion frames, zero for all')
     parser.add_argument('--port', type=int, default=7860)
     parser.add_argument('--preview-only', action='store_true', help='Browse examples without a GPU')
