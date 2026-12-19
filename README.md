@@ -128,12 +128,6 @@ The reference motion has two poses and 16 cameras. Open `outputs/demo/review/076
 2. **Generate geometry.** A decoder-only Transformer predicts four tokens per point, one for each coordinate and one for the FLAME triangle that drives it. Generation starts from four BOS tokens and 249 fixed points in `sequence_mean_floor.npy`.
 3. **Decode appearance and animate.** The Gaussian decoder combines the points, triangle bindings, aligned AR features and portrait features. The resulting Gaussians follow the mesh as the pose and expression change.
 
-<p align="center">
-  <img src="assets/teaser.jpg" width="100%" alt="Two paper examples with the input portrait, color-coded point generation order and three expressions per identity">
-  <br>
-  <em>Examples from the paper. The color gradient shows when each point was generated.</em>
-</p>
-
 ## Training
 
 Start from calibrated, tracked [VHAP exports](docs/data_preparation.md#export-the-tracked-sequences) for multiple subjects. Hold out entire identities and keep the same split for both stages. Try the [two-subject synthetic example](docs/data_preparation.md#restart-and-verify) to check the installation first.
